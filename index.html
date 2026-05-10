@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Degree Status Clone</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background: #f3f3f3;
+      }
+
+      /* TOP BAR */
+
+      .top-bar {
+        width: 100%;
+        background: #8b1e2d;
+        color: white;
+        padding: 10px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 14px;
+      }
+
+      .top-bar select {
+        padding: 5px;
+      }
+
+      /* HEADER */
+
+      .header {
+        width: 100%;
+        background: white;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+        background: #d62828;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-weight: bold;
+        flex-shrink: 0;
+      }
+
+      .header-text {
+        flex: 1;
+        min-width: 250px;
+      }
+
+      .header-text h1 {
+        font-size: clamp(24px, 4vw, 48px);
+        color: #333;
+      }
+
+      .header-text p {
+        font-size: clamp(14px, 2vw, 22px);
+        color: #555;
+        margin-top: 8px;
+      }
+
+      /* NAVBAR */
+
+      .navbar {
+        width: 100%;
+        background: #183263;
+        padding: 15px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .navbar div {
+        color: white;
+        font-size: clamp(13px, 1.5vw, 18px);
+        cursor: pointer;
+      }
+
+      /* MAIN */
+
+      .main {
+        width: min(95%, 1400px);
+        margin: 25px auto;
+        background: white;
+        padding: clamp(15px, 3vw, 40px);
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* TITLES */
+
+      .title {
+        text-align: center;
+        font-size: clamp(28px, 4vw, 48px);
+        color: #1565ff;
+        font-weight: bold;
+        margin-bottom: 25px;
+      }
+
+      .subtitle {
+        color: #1565ff;
+        font-size: clamp(18px, 2vw, 30px);
+        margin-bottom: 30px;
+      }
+
+      /* FORM */
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+      }
+
+      .input-box {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .input-box label {
+        margin-bottom: 10px;
+        font-size: clamp(16px, 1.5vw, 22px);
+        font-weight: bold;
+      }
+
+      .input-box select,
+      .input-box input {
+        width: 100%;
+        padding: 15px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: clamp(14px, 1.5vw, 18px);
+      }
+
+      /* BUTTON */
+
+      .submit-btn {
+        margin-top: 35px;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .submit-btn button {
+        background: #1565ff;
+        color: white;
+        border: none;
+        padding: 14px 35px;
+        border-radius: 6px;
+        font-size: clamp(16px, 2vw, 22px);
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .submit-btn button:hover {
+        background: #0047d6;
+      }
+
+      /* RESULT */
+
+      .result-section {
+        display: none;
+        margin-top: 40px;
+        overflow-x: auto;
+      }
+
+      .result-title {
+        text-align: center;
+        color: green;
+        font-size: clamp(26px, 3vw, 40px);
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      /* TABLE */
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 300px;
+      }
+
+      table th,
+      table td {
+        border: 1px solid #ccc;
+        padding: 16px;
+        text-align: left;
+        font-size: clamp(14px, 1.5vw, 20px);
+        word-break: break-word;
+      }
+
+      table th {
+        background: #183263;
+        color: white;
+        width: 35%;
+      }
+
+      .pass {
+        color: green;
+        font-weight: bold;
+        font-size: clamp(18px, 2vw, 26px);
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 768px) {
+        .top-bar {
+          justify-content: center;
+          text-align: center;
+        }
+
+        .header {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .navbar {
+          gap: 12px;
+        }
+
+        .submit-btn {
+          justify-content: center;
+        }
+
+        .submit-btn button {
+          width: 100%;
+          max-width: 350px;
+        }
+      }
+
+      /* EXTRA SMALL */
+
+      @media (max-width: 480px) {
+        .main {
+          padding: 15px;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        table th,
+        table td {
+          padding: 12px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- TOP BAR -->
+
+    <div class="top-bar">
+      <div>
+        <select>
+          <option>Language</option>
+        </select>
+      </div>
+
+      <div>
+        Admission AI Assistant | Careers @ CSJMU | Student Login | Screen Reader
+      </div>
+    </div>
+
+    <!-- HEADER -->
+
+    <div class="header">
+      <div><img src="./logo.png" alt="" class="logo" /></div>
+
+      <div class="header-text">
+        <h1>Chhatrapati Shahu Ji Maharaj University, Kanpur</h1>
+        <p>
+          Uttar Pradesh State University (Formerly Kanpur University, Kanpur)
+        </p>
+      </div>
+    </div>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+      <div>HOME UNIVERSITY</div>
+      <div>GOVERNANCE</div>
+      <div>ACADEMICS</div>
+      <div>STUDENTS</div>
+      <div>IQAC</div>
+      <div>RESEARCH</div>
+      <div>ALUMNI</div>
+      <div>LOGIN</div>
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+      <div class="title">Know Your Degree Status</div>
+
+      <div class="subtitle">Enter your data to check your Degree status</div>
+
+      <!-- FORM -->
+
+      <div class="form-grid">
+        <div class="input-box">
+          <label>Session Year</label>
+          <select>
+            <option>2022-23</option>
+            <option>2023-24</option>
+          </select>
+        </div>
+
+        <div class="input-box">
+          <label>Exam Type</label>
+          <select>
+            <option>Regular</option>
+            <option>Supplementary</option>
+          </select>
+        </div>
+
+        <div class="input-box">
+          <label>College Name</label>
+          <select>
+            <option selected>SMCE</option>
+            <option>Oxford Degree College</option>
+            <option>National Science College</option>
+            <option>Royal Institute of Technology</option>
+            <option>Green Valley University</option>
+          </select>
+        </div>
+
+        <div class="input-box">
+          <label>Course Name</label>
+          <select>
+            <option selected>PHD</option>
+            <option>MCA</option>
+            <option>BCA</option>
+            <option>BTECH</option>
+            <option>MBA</option>
+            <option>BSC</option>
+          </select>
+        </div>
+
+        <div class="input-box">
+          <label>USN / Roll No</label>
+          <input type="text" id="usn" placeholder="Enter USN" />
+        </div>
+      </div>
+
+      <!-- BUTTON -->
+
+      <div class="submit-btn">
+        <button onclick="showResult()">Submit</button>
+      </div>
+
+      <!-- RESULT -->
+
+      <div class="result-section" id="resultSection">
+        <div class="result-title">PHD Result</div>
+
+        <table>
+          <tr>
+            <th>USN</th>
+            <td>1CC19PHDCS01</td>
+          </tr>
+
+          <tr>
+            <th>Name</th>
+            <td>DC Venugopal</td>
+          </tr>
+
+          <tr>
+            <th>Subject</th>
+            <td>PHD Viva</td>
+          </tr>
+
+          <tr>
+            <th>Total Marks</th>
+            <td>500</td>
+          </tr>
+
+          <tr>
+            <th>Obtained Marks</th>
+            <td>462</td>
+          </tr>
+
+          <tr>
+            <th>Result</th>
+            <td class="pass">PASS</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      function showResult() {
+        let usn = document.getElementById("usn").value.trim();
+
+        if (usn === "1CC19PHDCS01") {
+          document.getElementById("resultSection").style.display = "block";
+        } else {
+          alert("Please enter correct USN : 1CC19PHDCS01");
+        }
+      }
+    </script>
+  </body>
+</html>
